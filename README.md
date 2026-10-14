@@ -8,14 +8,14 @@ A fully responsive, bilingual (English & Macedonian) static website for a dental
 dental-website/
 ├── images/
 │   ├── office/              Office photos (add real photos here)
-│   └── before-after/        Before/after patient photo pairs (add here when ready)
+│   └── before-after/        Edited before/after comparison images
 ├── logo/                    Brand logos
 │   └── logo.png             Logo used in navbar and footer
 ├── en/                      English language version
 │   ├── index.html           Homepage (hero, services preview, testimonials, CTA)
 │   ├── services.html        Full services listing
 │   ├── team.html            Meet the team
-│   ├── gallery.html         Photo gallery (office photos + before/after slider)
+│   ├── gallery.html         Photo gallery (office photos + before/after images)
 │   ├── contact.html         Contact form, office hours, map
 │   └── appointments.html    Online booking via Cal.eu embed
 ├── mk/                      Macedonian (МКД) language version
@@ -36,7 +36,7 @@ dental-website/
 | Tool | Purpose | Cost |
 | --- | --- | --- |
 | [Tailwind CSS CDN](https://cdn.tailwindcss.com) | All styling | Free |
-| [Alpine.js CDN](https://alpinejs.dev) | Mobile menu, gallery tabs, before/after slider | Free |
+| [Alpine.js CDN](https://alpinejs.dev) | Mobile menu, gallery tabs, photo lightbox | Free |
 | [Font Awesome 6 CDN](https://fontawesome.com) | Icons | Free |
 | [Cal.eu](https://cal.eu) | Online booking widget | Free tier available |
 | [Formspree](https://formspree.io) | Contact form backend | Free (50/mo) |
@@ -191,97 +191,28 @@ The gallery page (`en/gallery.html` / `mk/gallery.html`) has two tabs: **Our Off
 
 ### Before & After photos
 
-The Before & After tab is **currently commented out** while patient photos are not yet available. To enable it:
+Each case displays **one edited image containing both before and after**, including any labels you add yourself. Images keep their original proportions without cropping, overlays, or a slider.
 
-**Step 1 — Prepare the images**
-
-- Name files consistently: `case-01-before.jpg` / `case-01-after.jpg`, `case-02-before.jpg` / `case-02-after.jpg`, etc.
-- Recommended size: **800 × 600 px**, JPEG. Both images in a pair must be the **same dimensions**.
-- Drop them into `images/before-after/`.
-- Obtain **written patient consent** before publishing any photo.
-
-**Step 2 — Uncomment the tab button**
-
-In both `en/gallery.html` and `mk/gallery.html`, remove the comment markers from the tab button:
-
-```html
-<!-- Before & After tab — commented out until patient photos are available
-<button @click="tab = 'results'" ...>
-    ...
-</button>
--->
-```
-
-Becomes:
-
-```html
-<button @click="tab = 'results'" ...>
-    ...
-</button>
-```
-
-**Step 3 — Uncomment the Before & After section**
-
-Remove the `<template>` wrapper around the section:
-
-```html
-<!-- ── BEFORE & AFTER TAB — commented out ... ── -->
-<template>
-<section x-show="tab === 'results'" ...>
-    ...
-</section>
-</template>
-```
-
-Becomes:
-
-```html
-<!-- ── BEFORE & AFTER TAB ── -->
-<section x-show="tab === 'results'" ...>
-    ...
-</section>
-```
-
-**Step 4 — Uncomment the CSS**
-
-In the `<style>` block near the top of each gallery file, restore the `.ba-slider` rules:
-
-```css
-/* Before/after slider — disabled until patient photos are available
-.ba-slider img { ... }
-.ba-slider { touch-action: none; }
-*/
-```
-
-Becomes:
-
-```css
-/* Before/after slider — disable image drag */
-.ba-slider img {
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
-}
-.ba-slider { touch-action: none; }
-```
-
-**Step 5 — Uncomment the JavaScript**
-
-In the `<script>` block, remove the `/* ... */` comment markers around the `beforeAfterCases` array and `baSlider()` function. Then update the array with real image paths:
+1. Export your combined comparison as a JPEG, PNG, or WebP image, preferably at least 1000 px wide so the details remain clear.
+2. Add it to `images/before-after/`, for example `case-01.jpg`.
+3. In **both** `en/gallery.html` and `mk/gallery.html`, update the case's `src` in the `beforeAfterCases` array:
 
 ```js
 beforeAfterCases: [
     {
         title: 'Smile Makeover — Veneers',
         description: 'Full porcelain veneer set restoring shape, length, and colour.',
-        before: '../images/before-after/case-01-before.jpg',
-        after:  '../images/before-after/case-01-after.jpg',
+        src: '../images/before-after/case-01.jpg',
     },
     // add more cases here...
 ],
 ```
 
-Do the same in `mk/gallery.html` with the Macedonian titles and descriptions.
+Use Macedonian titles and descriptions in `mk/gallery.html`. The description is optional. To add more cases, add another object with its own `title` and `src`.
+
+The existing case currently points to `case-01-after.jpg` as a temporary image. Replace that file with your combined edit, or change `src` in both galleries to your new filename.
+
+Obtain **written patient consent** before publishing any photo.
 
 ---
 
