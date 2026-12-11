@@ -50,7 +50,7 @@ The site ships with a full Macedonian translation under `mk/`. Every page contai
 
 - English pages live under `en/` (`en/index.html`, `en/services.html`, …)
 - Macedonian pages live under `mk/` (`mk/index.html`, `mk/services.html`, …)
-- The root `index.html` is a minimal redirect that sends visitors to `mk/` by default.
+- The root `index.html` redirects visitors to `mk/` by default and provides a visible link if JavaScript is unavailable.
 - Both language trees are structurally identical — any content or layout change should be applied to **both** sets of files.
 
 ---
